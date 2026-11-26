@@ -9,8 +9,12 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(unity)
 add_executable(test_dynamicArray test_dynamicArray.c)
 add_executable(test_queue test_queue.c)
+add_executable(test_stack test_stack.c)
+
 target_link_libraries(test_dynamicArray PRIVATE UtilityDS unity)
 target_link_libraries(test_queue PRIVATE UtilityDS unity)
+target_link_libraries(test_stack PRIVATE UtilityDS unity)
 
 add_test(NAME DynamicArrayTests COMMAND test_dynamicArray)
 add_test(NAME QueueTests COMMAND test_queue)
+add_test(NAME StackTests COMMAND test_stack)

@@ -36,7 +36,7 @@ bool queue_is_empty(queue_t *q)
     return q->front == NULL;
 }
 
-bool enqueue(queue_t *q,const void* item)
+bool enqueue(queue_t *q,void* item)
 {
     if(q == NULL)
     {
@@ -82,4 +82,22 @@ void* peek(queue_t *q)
 {
     if(q == NULL || queue_is_empty(q)) return NULL;
     return q->front->data;
+}
+
+void queue_destroy(queue_t **q)
+{
+    if((*q) == NULL)
+    {
+        return;
+    }
+    qnode_t* curr = (*q)->front;
+    while (curr != NULL)
+    {
+        qnode_t* next = curr->next;
+        free(curr);
+        curr = next;
+    }
+    
+    free(*q);
+    *q = NULL;
 }
