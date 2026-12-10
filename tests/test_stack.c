@@ -32,22 +32,20 @@ void test_stack_one_push_one_pop(void)
     stack_destroy(&s);
     TEST_ASSERT_NULL(s);
 }
-// void test_stack_pop(void)
-// {
-//     stack_t* s = stack_create(2);
-//     TEST_ASSERT_NOT_NULL(s);
-//     int data = 123;
-//     char name = "item";
-//     stack_push(s,data,name);
-    
-//     stack_destroy(s);
-//     TEST_ASSERT_NULL(s);
-// }
+void test_stack_pop_empty(void)
+{
+    stack_t* s = stack_create(2);
+    TEST_ASSERT_NOT_NULL(s);
+    TEST_ASSERT_NULL(stack_pop(s));
+    stack_destroy(&s);
+    TEST_ASSERT_NULL(s);
+}
 int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_create_stack_zero_capacity_and_destroy);
     RUN_TEST(test_create_stack_with_capacity_and_destroy);
     RUN_TEST(test_stack_one_push_one_pop);
+    RUN_TEST(test_stack_pop_empty);
     return UNITY_END();
 }
