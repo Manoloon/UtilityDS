@@ -3,14 +3,18 @@
 
 #define NUM_MAX_OBJ 10
 
-typedef struct vector3_s vector3_t;
+typedef struct
+{
+    int armor;
+    float health;
+}actor_t;
 typedef struct objectPool_s objectPool_t;
 
-vector3_t* BorrowObject(void);
+actor_t* BorrowObject(void);
 
-void ReturnObjectSlow(vector3_t* obj);
+void ReturnObjectSlow(actor_t* obj);
 
-void ReturnObject(vector3_t* obj);
+void ReturnObject(actor_t* obj);
 
 // Tests
 void TestObjectPoolManagerSlow(int n);

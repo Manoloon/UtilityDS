@@ -7,7 +7,7 @@ void tearDown(void){}
 
 void test_borrow_objectPool_and_returnSlow(void)
 {
-    vector3_t* v1 = BorrowObject();
+    actor_t* v1 = BorrowObject();
     TEST_ASSERT_NOT_NULL(v1);
     ReturnObjectSlow(v1);
     //TEST_ASSERT_NULL(v1);
