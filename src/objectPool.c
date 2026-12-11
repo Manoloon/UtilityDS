@@ -13,6 +13,16 @@ typedef struct objectPool_s
 
 objectPool_t ObjectPoolManager[NUM_MAX_OBJ] = {0};
 
+void Init(void)
+{
+    for(int i = 0; i < NUM_MAX_OBJ;i++)
+    {
+        ObjectPoolManager[i].allocated = false;
+        ObjectPoolManager[i].object.armor = i+100;
+        ObjectPoolManager[i].object.health = (i+1) * 0.8f;
+    }
+}
+
 actor_t *BorrowObject(void)
 {
     for (int i = 0; i < NUM_MAX_OBJ; i++)
