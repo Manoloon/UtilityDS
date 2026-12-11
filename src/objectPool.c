@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <assert.h>
 #include <stdint.h>
-#include <stdbool.h>
 #include <time.h>
 #include "objectPool.h"
 
@@ -13,14 +12,17 @@ typedef struct objectPool_s
 
 objectPool_t ObjectPoolManager[NUM_MAX_OBJ] = {0};
 
-void Init(void)
+bool Init(const actor_t* data)
 {
-    for(int i = 0; i < NUM_MAX_OBJ;i++)
+    size_t data_size = ARRAY_LENGTH(data);
+    if( data_size > NUM_MAX_OBJ) return false;
+    for(size_t i = 0; i < data_size; i++)
     {
         ObjectPoolManager[i].allocated = false;
-        ObjectPoolManager[i].object.armor = i+100;
-        ObjectPoolManager[i].object.health = (i+1) * 0.8f;
+        ObjectPoolManager[i].object.armor = data[i].armor;
+        ObjectPoolManager[i].object.health = data[i].health;
     }
+    return true;
 }
 
 actor_t *BorrowObject(void)

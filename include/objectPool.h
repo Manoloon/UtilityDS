@@ -1,8 +1,10 @@
 #ifndef OBJECTPOOL_H
 #define OBJECTPOOL_H
 
-#define NUM_MAX_OBJ 10
+#include <stdbool.h>
 
+#define NUM_MAX_OBJ 10
+#define ARRAY_LENGTH(x) (sizeof(x)/sizeof(x[0]))
 typedef struct
 {
     int armor;
@@ -10,7 +12,7 @@ typedef struct
 }actor_t;
 typedef struct objectPool_s objectPool_t;
 
-void Init(void);
+bool Init(const actor_t* data);
 actor_t* BorrowObject(void);
 
 void ReturnObjectSlow(actor_t* obj);
