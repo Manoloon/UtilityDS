@@ -10,6 +10,7 @@ typedef struct
 }actor_t;
 typedef struct objectPool_s objectPool_t;
 
+void Init(void);
 actor_t* BorrowObject(void);
 
 void ReturnObjectSlow(actor_t* obj);
