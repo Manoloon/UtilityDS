@@ -10,7 +10,8 @@ include(CMakePackageConfigHelpers)
 add_library(UtilityDS STATIC 
         src/dynamicArray.c 
         src/queue.c
-        src/stack.c)
+        src/stack.c
+        src/objectPool.c)
 add_library(UtilityDS::UtilityDS ALIAS UtilityDS)
 
 target_include_directories(UtilityDS PUBLIC 
