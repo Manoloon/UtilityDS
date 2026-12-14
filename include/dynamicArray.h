@@ -2,6 +2,7 @@
 #define DYNAMICARRAY_H
 
 #include <stddef.h>
+#include <stdbool.h>
 #include <stdint.h>
 
 typedef enum dynArr_code_e
@@ -44,7 +45,7 @@ void dynArray_set_item(dynarray_t* array,size_t index,void* newData);
 //void remove(dynarray_t* array,int index);
 //void resize(dynarray_t* array,size_t new_size);
 //void reserve(dynarray_t* array, size_t size);
-void dynarray_swap(dynarray_t* array,size_t indexA,size_t indexB);
+void dynArray_swap(dynarray_t* array,size_t indexA,size_t indexB);
 // Clear the array should left the array with 0 items , items as NULL 
 // but the capacity and the item_size untouch , because we need it to
 // reused.

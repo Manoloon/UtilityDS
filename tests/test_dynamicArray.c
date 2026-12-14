@@ -93,6 +93,7 @@ void test_get_length_empty_array(void)
     dynarray_t* array = dynArray_create(sizeof(float));
     TEST_ASSERT_NOT_NULL(array);
     TEST_ASSERT_TRUE(dynArray_get_size(array) == 0);
+    TEST_ASSERT_TRUE(dynArray_is_empty(array));
     TEST_ASSERT_TRUE(dynArray_free(&array) == SUCCESS);
     TEST_ASSERT_NULL(array);
 }
@@ -100,12 +101,23 @@ void test_clear_and_reuse_array(void)
 {
     dynarray_t* array = dynArray_create(sizeof(float));
     TEST_ASSERT_NOT_NULL(array);
-
     float item = 0.4;
     TEST_ASSERT_TRUE(dynArray_push_back(array,&item) == SUCCESS);
     size_t prev_size = dynArray_get_size(array);
     TEST_ASSERT_TRUE(dynArray_clear(array) == SUCCESS);
     TEST_ASSERT_TRUE(dynArray_get_size(array) != prev_size);
+    TEST_ASSERT_TRUE(dynArray_free(&array) == SUCCESS);
+}
+void test_set_item(void)
+{
+    dynarray_t* array = dynArray_create(sizeof(float*));
+    TEST_ASSERT_NOT_NULL(array);
+    float item = 0.4;
+    TEST_ASSERT_TRUE(dynArray_push_back(array,&item) == SUCCESS);
+    float newItem = 5.0;
+    dynArray_set_item(array,0,&newItem);
+    float* currentItem =dynArray_get_item(array,0);
+    TEST_ASSERT_TRUE(*currentItem == newItem);
     TEST_ASSERT_TRUE(dynArray_free(&array) == SUCCESS);
 }
 void test_swap_two_items(void)
@@ -120,8 +132,8 @@ void test_swap_two_items(void)
     dynArray_swap(array,0,1);
     float* res1 = dynArray_get_item(array,0);
     float* res2 = dynArray_get_item(array,1);
-    TEST_ASSERT_TRUE(res1 == &item2);
-    TEST_ASSERT_TRUE(res2 == &item1);
+    TEST_ASSERT_TRUE(*res1 == item2);
+    TEST_ASSERT_TRUE(*res2 == item1);
     TEST_ASSERT_TRUE(dynArray_free(&array) == SUCCESS);
 }
 int main(void)
@@ -136,6 +148,7 @@ int main(void)
     RUN_TEST(test_insert_custom_structs_array);
     RUN_TEST(test_get_length_empty_array);
     RUN_TEST(test_clear_and_reuse_array);
+    RUN_TEST(test_set_item);
     RUN_TEST(test_swap_two_items);
     return UNITY_END();
 }

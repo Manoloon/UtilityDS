@@ -10,23 +10,23 @@
 
 typedef struct dynarray_s
 {
-    void* items;
-    size_t size;
-    size_t capacity;
-    size_t item_size;
-}dynarray_t;
+  void *items;
+  size_t size;
+  size_t capacity;
+  size_t item_size;
+} dynarray_t;
 
 dynarray_t *dynArray_create(size_t itemSize)
 {
-  //printf("create itemSize %zu\n",itemSize);
-  dynarray_t* array;
-  if(itemSize < 1 || itemSize > SIZE_MAX / 4)
+  // printf("create itemSize %zu\n",itemSize);
+  dynarray_t *array;
+  if (itemSize < 1 || itemSize > SIZE_MAX / 4)
   {
     return NULL;
   }
 
   array = malloc(sizeof(dynarray_t));
-  if(array == NULL)
+  if (array == NULL)
   {
     return NULL;
   }
@@ -45,45 +45,45 @@ dynarray_t *dynArray_create(size_t itemSize)
 
 size_t dynArray_get_size(dynarray_t *array)
 {
-  if(array == NULL)
+  if (array == NULL)
   {
     return 0;
   }
-    return array->size;
+  return array->size;
 }
 
-bool dynArray_is_empty(dynarray_t * array)
+bool dynArray_is_empty(dynarray_t *array)
 {
-  if(array == NULL)
+  if (array == NULL)
   {
     return true;
   }
   return array->size < 1;
 }
 
-uint8_t dynArray_push_back(dynarray_t *array,const void *item)
+uint8_t dynArray_push_back(dynarray_t *array, const void *item)
 {
-  //printf("%zu : %zu\n",array->item_size,sizeof(item));
-  bool bInvalidArg = array == NULL || item == NULL || array->items == NULL || 
-                    array == item;
-  if(bInvalidArg)
+  // printf("%zu : %zu\n",array->item_size,sizeof(item));
+  bool bInvalidArg = array == NULL || item == NULL || array->items == NULL ||
+                     array == item;
+  if (bInvalidArg)
   {
     return INVALID_ARGUMENT;
   }
-  if(array->size == array->capacity) // array is full
+  if (array->size == array->capacity) // array is full
   {
-    if(array->capacity / 2 + 1 == SIZE_MAX)
+    if (array->capacity / 2 + 1 == SIZE_MAX)
     {
       return MEM_OVERFLOW;
     }
     size_t new_capacity = array->capacity * 2;
-    if(new_capacity > SIZE_MAX / array->item_size)
+    if (new_capacity > SIZE_MAX / array->item_size)
     {
       return MEM_OVERFLOW;
     }
     size_t new_size = array->item_size * new_capacity;
-    void* items_temp = realloc(array->items,new_size);
-    if(items_temp == NULL)
+    void *items_temp = realloc(array->items, new_size);
+    if (items_temp == NULL)
     {
       return OUT_OF_MEMORY;
     }
@@ -93,62 +93,81 @@ uint8_t dynArray_push_back(dynarray_t *array,const void *item)
   // insert new item
   size_t offset = array->size * array->item_size;
   // unsigned char* para aritmetica de bytes
-  memcpy((uint8_t*)array->items + offset,item,array->item_size);
+  memcpy((uint8_t *)array->items + offset, item, array->item_size);
   array->size++;
   return SUCCESS;
 }
 
 size_t dynArray_get_capacity(dynarray_t *array)
 {
-  if(array == NULL)
+  if (array == NULL)
   {
     return 0;
   }
-    return array->capacity;
+  return array->capacity;
 }
 
 void *dynArray_get_items(dynarray_t *array)
 {
-  if(array == NULL)
+  if (array == NULL)
   {
     return NULL;
   }
-    return array->items;
+  return array->items;
 }
 
 void *dynArray_get_item(dynarray_t *array, size_t index)
 {
-  if(array == NULL || array->size <= index)
+  if (array == NULL || array->size <= index)
   {
     return NULL;
   }
-    return (uint8_t*)array->items + (index * array->item_size);
+  return (uint8_t *)array->items + (index * array->item_size);
 }
 
-void dynArray_set_item(dynarray_t *array, size_t index, void *newData) 
+void dynArray_set_item(dynarray_t *array, size_t index, void *newData)
 {
-  if(array == NULL || dynArray_is_empty(array)) return;
+  if (array == NULL || dynArray_is_empty(array))
+  {
+    return;
+  }
+  if(index >= array->size)
+  {
+    return;
+  }
+  memcpy(array->items + (index * array->item_size),newData,array->item_size);
 }
 
-void dynarray_swap(dynarray_t *array,size_t indexA,size_t indexB) 
+void dynArray_swap(dynarray_t *array, size_t indexA, size_t indexB)
 {
-  if(array == NULL || dynArray_is_empty(array)) return;
+  if (array == NULL || dynArray_is_empty(array))
+    return;
   size_t size = dynArray_get_size(array);
-  if(indexA > size || indexB > size) return;
-  void* temp = dynArray_get_item(array,indexA);
-  dynArray_set_item(array,indexA,dynArray_get_item(array,indexB));
-  dynArray_set_item(array,indexB,temp);
-}
-uint8_t dynArray_clear(dynarray_t *array) 
-{
-    if (array == NULL)
-    {
-        return INVALID_ARGUMENT;
-    }
-    array->size = 0;
-    return SUCCESS;
+  if (indexA >= size || indexB >= size)
+    return;
+  void *temp = malloc(array->item_size);
+  if(temp == NULL)
+  {
+    return;
+  }
+  uint8_t* itemA = array->items + (indexA * array->item_size);
+  uint8_t* itemB = array->items + (indexB * array->item_size);
+
+  memcpy(temp, itemA,array->item_size);
+  memcpy(itemA,itemB,array->item_size);
+  memcpy(itemB,temp,array->item_size);
+  free(temp);
 }
 
+uint8_t dynArray_clear(dynarray_t *array)
+{
+  if (array == NULL)
+  {
+    return INVALID_ARGUMENT;
+  }
+  array->size = 0;
+  return SUCCESS;
+}
 
 uint8_t dynArray_free(dynarray_t **array)
 {
