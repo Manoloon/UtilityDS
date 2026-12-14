@@ -2,25 +2,26 @@
 #define OBJECTPOOL_H
 
 #include <stdbool.h>
+#include <stdlib.h>
 
-#define NUM_MAX_OBJ 10
-#define ARRAY_LENGTH(x) (sizeof(x)/sizeof(x[0]))
+
+#define ARRAY_LENGTH(x) (sizeof(x) / sizeof((x)[0]))
 typedef struct
 {
+    bool init;
     int armor;
     float health;
 }actor_t;
 typedef struct objectPool_s objectPool_t;
 
-bool Init(const actor_t* data);
-actor_t* BorrowObject(void);
+bool ObjectPool_Init(const actor_t* data,size_t num_objects);
 
-void ReturnObjectSlow(actor_t* obj);
+actor_t* ObjectPool_Acquire(void);
 
-void ReturnObject(actor_t* obj);
+void ObjectPool_Release(actor_t* obj);
 
+void ObjectPool_Reset(void);
 // Tests
-void TestObjectPoolManagerSlow(int n);
 void TestObjectPoolManagerFast(int n);
 
 #endif

@@ -12,26 +12,42 @@ const actor_t data[5] =
 };
 void setUp(void)
 {
-    if(!Init(data))
+    if(!ObjectPool_Init(data,5))
     {
         fprintf(stderr,"objectPool Manager failed to init\n");
     }
 }
 void tearDown(void){}
 
-void test_borrow_objectPool_and_returnSlow(void)
+void test_acquire_objectPool_and_release(void)
 {
-    actor_t* v1 = BorrowObject();
+    actor_t* v1 = ObjectPool_Acquire();
     printf("Got actor with armor %d and health %f @ address %p\n", v1->armor,v1->health, (void *)v1);
     TEST_ASSERT_EQUAL(v1->health,data[0].health);
     TEST_ASSERT_EQUAL(v1->armor,data[0].armor);
     TEST_ASSERT_NOT_NULL(v1);
-    ReturnObjectSlow(v1);
+    ObjectPool_Release(v1);
 }
-
+void test_acquire_too_much(void)
+{
+    actor_t* actors[15]={0};
+    for(int i = 0; i < 15;i++)
+    {
+        actors[i] = ObjectPool_Acquire();
+        if(actors[i] == NULL)
+        {
+            TEST_ASSERT_NULL(actors[i]);
+        }
+        else
+        {
+            TEST_ASSERT_EQUAL(actors[i]->health,data[i].health);
+        }
+    }
+}
 int main(void)
 {
     UNITY_BEGIN();
-    RUN_TEST(test_borrow_objectPool_and_returnSlow);
+    RUN_TEST(test_acquire_objectPool_and_release);
+    RUN_TEST(test_acquire_too_much);
     return UNITY_END();
 }
