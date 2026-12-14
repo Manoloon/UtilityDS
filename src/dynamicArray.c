@@ -72,7 +72,7 @@ uint8_t dynArray_push_back(dynarray_t *array, const void *item)
   }
   if (array->size == array->capacity) // array is full
   {
-    if (array->capacity / 2 + 1 == SIZE_MAX)
+    if (array->capacity > SIZE_MAX / 2)
     {
       return MEM_OVERFLOW;
     }
@@ -135,7 +135,7 @@ void dynArray_set_item(dynarray_t *array, size_t index, void *newData)
   {
     return;
   }
-  memcpy(array->items + (index * array->item_size),newData,array->item_size);
+  memcpy((uint8_t *) array->items + (index * array->item_size),newData,array->item_size);
 }
 
 void dynArray_swap(dynarray_t *array, size_t indexA, size_t indexB)
@@ -150,8 +150,8 @@ void dynArray_swap(dynarray_t *array, size_t indexA, size_t indexB)
   {
     return;
   }
-  uint8_t* itemA = array->items + (indexA * array->item_size);
-  uint8_t* itemB = array->items + (indexB * array->item_size);
+  uint8_t* itemA = (uint8_t *) array->items + (indexA * array->item_size);
+  uint8_t* itemB = (uint8_t *) array->items + (indexB * array->item_size);
 
   memcpy(temp, itemA,array->item_size);
   memcpy(itemA,itemB,array->item_size);
@@ -175,12 +175,7 @@ uint8_t dynArray_free(dynarray_t **array)
   {
     return INVALID_ARGUMENT;
   }
-  void *localItems = dynArray_get_items(*array);
-  if (localItems != NULL)
-  {
-    free(dynArray_get_items(*array));
-  }
-  localItems = NULL;
+  free((*array)->items);
   free(*array);
   *array = NULL;
   return SUCCESS;
