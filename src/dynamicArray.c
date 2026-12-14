@@ -4,6 +4,9 @@
 #include <string.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include "dynamicArray.h"
+#include "dynamicArray.h"
+#include "dynamicArray.h"
 
 typedef struct dynarray_s
 {
@@ -40,13 +43,22 @@ dynarray_t *dynArray_create(size_t itemSize)
   return array;
 }
 
-size_t dynArray_get_length(dynarray_t *array)
+size_t dynArray_get_size(dynarray_t *array)
 {
   if(array == NULL)
   {
     return 0;
   }
     return array->size;
+}
+
+bool dynArray_is_empty(dynarray_t * array)
+{
+  if(array == NULL)
+  {
+    return true;
+  }
+  return array->size < 1;
 }
 
 uint8_t dynArray_push_back(dynarray_t *array,const void *item)
@@ -113,7 +125,21 @@ void *dynArray_get_item(dynarray_t *array, size_t index)
     return (uint8_t*)array->items + (index * array->item_size);
 }
 
-uint8_t dynArray_clear(dynarray_t *array)
+void dynArray_set_item(dynarray_t *array, size_t index, void *newData) 
+{
+  if(array == NULL || dynArray_is_empty(array)) return;
+}
+
+void dynarray_swap(dynarray_t *array,size_t indexA,size_t indexB) 
+{
+  if(array == NULL || dynArray_is_empty(array)) return;
+  size_t size = dynArray_get_size(array);
+  if(indexA > size || indexB > size) return;
+  void* temp = dynArray_get_item(array,indexA);
+  dynArray_set_item(array,indexA,dynArray_get_item(array,indexB));
+  dynArray_set_item(array,indexB,temp);
+}
+uint8_t dynArray_clear(dynarray_t *array) 
 {
     if (array == NULL)
     {
@@ -122,6 +148,7 @@ uint8_t dynArray_clear(dynarray_t *array)
     array->size = 0;
     return SUCCESS;
 }
+
 
 uint8_t dynArray_free(dynarray_t **array)
 {

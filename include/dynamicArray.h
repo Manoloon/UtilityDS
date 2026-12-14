@@ -18,7 +18,8 @@ typedef struct dynarray_s dynarray_t;
 // itemSize = sizeof(item type)
 dynarray_t* dynArray_create(size_t itemSize);
 // get the number of items in the dynamic array
-size_t dynArray_get_length(dynarray_t* array);
+size_t dynArray_get_size(dynarray_t* array);
+bool dynArray_is_empty(dynarray_t* array);
 // copia superficial : offset = size * item_size -> destino = items + offset : 
 
 // casos de borde : 
@@ -37,12 +38,13 @@ void* dynArray_get_items(dynarray_t* array);
 // solo valido si no se realizo ninguna operacion que modifica el conjunto.
 
 void* dynArray_get_item(dynarray_t* array,size_t index);
-//void set_item(dynarray_t* array,int index,void* newData);
+
+void dynArray_set_item(dynarray_t* array,size_t index,void* newData);
 //void* pop_back(dynarray_t* array);
 //void remove(dynarray_t* array,int index);
 //void resize(dynarray_t* array,size_t new_size);
 //void reserve(dynarray_t* array, size_t size);
-
+void dynarray_swap(dynarray_t* array,size_t indexA,size_t indexB);
 // Clear the array should left the array with 0 items , items as NULL 
 // but the capacity and the item_size untouch , because we need it to
 // reused.
