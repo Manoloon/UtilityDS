@@ -4,7 +4,6 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-
 #define ARRAY_LENGTH(x) (sizeof(x) / sizeof((x)[0]))
 typedef struct
 {
@@ -12,8 +11,11 @@ typedef struct
     int armor;
     float health;
 }actor_t;
+
 typedef struct objectPool_s objectPool_t;
 
+size_t ObjectPool_GetMaxCapacity();
+bool ObjectPool_IsReseted();
 bool ObjectPool_Init(const actor_t* data,size_t num_objects);
 
 actor_t* ObjectPool_Acquire(void);

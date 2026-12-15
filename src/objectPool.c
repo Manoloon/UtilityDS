@@ -8,17 +8,30 @@
 typedef struct objectPool_s
 {
     bool allocated;
-    size_t capacity;
-    size_t count;
     actor_t object;
 } objectPool_t;
+
 #define MAX_POOL_CAPACITY 10
 objectPool_t ObjectPoolManager[MAX_POOL_CAPACITY] = {0};
 
+size_t ObjectPool_GetMaxCapacity()
+{
+    return MAX_POOL_CAPACITY;
+}
+bool ObjectPool_IsReseted()
+{
+    for(size_t i = 0; i < MAX_POOL_CAPACITY;i++)
+    {
+        if (ObjectPoolManager[i].allocated == true)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
 bool ObjectPool_Init(const actor_t *data, size_t num_objects)
 {
-    ObjectPoolManager->capacity = MAX_POOL_CAPACITY;
-    ObjectPoolManager->count = 0;
     if (num_objects > MAX_POOL_CAPACITY)
     {
         num_objects = MAX_POOL_CAPACITY;
@@ -28,31 +41,30 @@ bool ObjectPool_Init(const actor_t *data, size_t num_objects)
     {
         ObjectPoolManager[i].allocated = false;
         ObjectPoolManager[i].object.init = true;
-        ObjectPoolManager[i].object.armor = data[i].armor;
-        ObjectPoolManager[i].object.health = data[i].health;
-        ObjectPoolManager->count++;
+        ObjectPoolManager[i].object.armor = data->armor;
+        ObjectPoolManager[i].object.health = data->health;
     }
     return true;
 }
 
 actor_t *ObjectPool_Acquire(void)
 {
-    for (size_t i = 0; i < ObjectPoolManager->count; i++)
+    for (size_t i = 0; i < MAX_POOL_CAPACITY; i++)
     {
-        if (ObjectPoolManager[i].allocated == true || 
-            !ObjectPoolManager[i].object.init)
-            {
-                continue;
-            }
+        if (!ObjectPoolManager[i].allocated && ObjectPoolManager[i].object.init)
+        {
             ObjectPoolManager[i].allocated = true;
             return &ObjectPoolManager[i].object;
+        }
     }
     return NULL;
 }
 
 void ObjectPool_Release(actor_t *obj)
 {
+    if(obj == NULL) return;
     unsigned int i = ((uintptr_t)obj - (uintptr_t)ObjectPoolManager) / sizeof(objectPool_t);
+    if(i > MAX_POOL_CAPACITY) return;
     assert(&(ObjectPoolManager[i].object) == obj);
     assert(ObjectPoolManager[i].allocated);
     ObjectPoolManager[i].allocated = false;
@@ -61,6 +73,10 @@ void ObjectPool_Release(actor_t *obj)
 
 void ObjectPool_Reset(void)
 {
+    for(size_t i = 0; i < MAX_POOL_CAPACITY;i++)
+    {
+        ObjectPoolManager[i].allocated = false;
+    }
 }
 
 void TestObjectPoolManagerFast(int n)
