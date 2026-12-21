@@ -47,3 +47,14 @@
 * snode_t stack_pop(stack_t* stack)
 * bool stack_is_empty(stack_t* stack)
 * void stack_destroy(stack_t* stack)
+
+## Object Pool
+* actor_t = {bool init,int armor,float health}
+* bool ObjectPool_Init(const actor_t* data,size_t num_objects)
+* actor_t* ObjectPool_Acquire(void)
+* void ObjectPool_Release(actor_t* obj);
+* void ObjectPool_Reset(void);
+* size_t ObjectPool_GetMaxCapacity();
+* bool ObjectPool_IsReseted();
+
+## Priority Queue

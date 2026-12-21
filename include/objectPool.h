@@ -14,8 +14,6 @@ typedef struct
 
 typedef struct objectPool_s objectPool_t;
 
-size_t ObjectPool_GetMaxCapacity();
-bool ObjectPool_IsReseted();
 bool ObjectPool_Init(const actor_t* data,size_t num_objects);
 
 actor_t* ObjectPool_Acquire(void);
@@ -23,6 +21,11 @@ actor_t* ObjectPool_Acquire(void);
 void ObjectPool_Release(actor_t* obj);
 
 void ObjectPool_Reset(void);
+
+size_t ObjectPool_GetMaxCapacity();
+
+bool ObjectPool_IsReseted();
+
 // Tests
 void TestObjectPoolManagerFast(int n);
 
