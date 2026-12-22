@@ -21,9 +21,6 @@ int pq_size(priorityQueue_t* pq);
 #endif
 
 /*
-PQ-013	Insertar tres elementos	Tamaño 3
-PQ-014	Extraer un elemento	Tamaño decrementa en 1
-PQ-015	Extraer todos los elementos	Cola vacía
 
 PQ-018	Insertar un único elemento	Se convierte en la raíz
 PQ-019	Insertar un elemento menor que la raíz	El nuevo elemento pasa a ser raíz
