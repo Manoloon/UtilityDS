@@ -30,6 +30,7 @@ void test_pq_create_with_capacity_1(void)
     TEST_ASSERT_NOT_NULL(pq);
     TEST_ASSERT_TRUE(pq_is_empty(pq));
     TEST_ASSERT_EQUAL_INT(0,pq_size(pq));
+    pq_destroy(pq);
 }
 void test_pq_create_with_capacity_10(void)
 {
@@ -38,18 +39,23 @@ void test_pq_create_with_capacity_10(void)
     TEST_ASSERT_NOT_NULL(pq);
     TEST_ASSERT_TRUE(pq_is_empty(pq));
     TEST_ASSERT_EQUAL_INT(0,pq_size(pq));
+    pq_destroy(pq);
 }
 void test_pq_create_with_capacity_negative(void)
 {
     int capacity = -30;
     struct priorityQueue_t* pq = pq_create(capacity,compare_ints);
     TEST_ASSERT_NULL(pq);
+    pq_destroy(pq);
 }
 void test_pq_create_with_compare_null(void)
 {
     int capacity = 2;
     struct priorityQueue_t* pq = pq_create(capacity,NULL);
     TEST_ASSERT_NULL(pq);
+    TEST_ASSERT_EQUAL_INT(-1,pq_size(NULL));
+    TEST_ASSERT_TRUE(pq_is_empty(NULL));
+    pq_destroy(pq);
 }
 void test_empty_pq_destroy(void)
 {
@@ -66,6 +72,42 @@ void test_pq_NULL_destroy(void)
     TEST_ASSERT_NULL(pq);
     pq_destroy(pq);
 }
+void test_insert_one_element(void)
+{
+    int capacity = 2;
+    int item = 100;
+    struct priorityQueue_t* pq = pq_create(capacity,compare_ints);
+    TEST_ASSERT_NOT_NULL(pq);
+    TEST_ASSERT_TRUE(pq_is_empty(pq));
+    pq_enqueue(pq,&item);
+    TEST_ASSERT_FALSE(pq_is_empty(pq));
+    TEST_ASSERT_EQUAL_INT(1,pq_size(pq));
+    int* result = pq_dequeue(pq);
+    TEST_ASSERT_EQUAL_INT(item,*result);
+    TEST_ASSERT_TRUE(pq_is_empty(pq));
+    pq_destroy(pq);
+}
+void test_insert_many_elements(void)
+{
+    int capacity = 4;
+    int item = 100;
+    int item2 = 200;
+    int item3 = 300;
+    struct priorityQueue_t* pq = pq_create(capacity,compare_ints);
+    pq_enqueue(pq,&item3);
+    pq_enqueue(pq,&item2);
+    pq_enqueue(pq,&item);
+    TEST_ASSERT_FALSE(pq_is_empty(pq));
+    TEST_ASSERT_EQUAL_INT(3,pq_size(pq));
+    int* peek = pq_peek(pq);
+    TEST_ASSERT_EQUAL_INT(item,*peek);
+    int* result = pq_dequeue(pq);
+    TEST_ASSERT_EQUAL_INT(item,*result);
+    TEST_ASSERT_EQUAL_INT(2,pq_size(pq));
+    int* peek2 = pq_peek(pq);
+    TEST_ASSERT_EQUAL_INT(item2,*peek2);
+    pq_destroy(pq);
+}
 int main(void)
 {
     UNITY_BEGIN();
@@ -75,5 +117,7 @@ int main(void)
     RUN_TEST(test_pq_create_with_compare_null);
     RUN_TEST(test_empty_pq_destroy);
     RUN_TEST(test_pq_NULL_destroy);
+    RUN_TEST(test_insert_one_element);
+    RUN_TEST(test_insert_many_elements);
     return UNITY_END();
 }

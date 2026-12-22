@@ -1,4 +1,5 @@
 #include "priorityQueue.h"
+#include <stdbool.h>
 
 typedef struct priorityQueue_t
 {
