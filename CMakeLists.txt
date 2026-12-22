@@ -12,7 +12,8 @@ add_library(UtilityDS STATIC
         src/queue.c
         src/stack.c
         src/objectPool.c
-        src/priorityQueue.c)
+        src/priorityQueue.c
+        src/linkedList.c)
 add_library(UtilityDS::UtilityDS ALIAS UtilityDS)
 
 target_include_directories(UtilityDS PUBLIC 

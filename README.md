@@ -58,3 +58,13 @@
 * bool ObjectPool_IsReseted();
 
 ## Priority Queue
+# Min and Max Heap
+* priorityQueue_t* pq_create(int capacity, int (*compare)(const void*,const void*))
+* void pq_destroy(priorityQueue_t* pq)
+* void pq_enqueue(priorityQueue_t* pq,void* item)
+* void* pq_dequeue(priorityQueue_t* pq)
+* void* pq_peek(priorityQueue_t* pq)
+* bool pq_is_empty(priorityQueue_t* pq)
+* int pq_size(priorityQueue_t* pq)
+
+## Linked List
