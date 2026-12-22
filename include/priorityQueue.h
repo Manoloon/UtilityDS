@@ -6,10 +6,10 @@
 #include <stdlib.h>
 
 /*
-Priority Queue (High and low)
+Priority Queue (Min-heap & Max-heap)
 */
 typedef struct priorityQueue_t priorityQueue_t;
-// min-heap
+// Min-heap || Max-heap = compare ascendente o descendente
 priorityQueue_t* pq_create(int capacity, int (*compare)(const void*,const void*));
 void pq_destroy(priorityQueue_t* pq);
 void pq_enqueue(priorityQueue_t* pq,void* item);

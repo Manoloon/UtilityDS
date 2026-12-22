@@ -10,6 +10,7 @@ typedef struct priorityQueue_t
     int (*compare)(const void*, const void*);
 }priorityQueue_t;
 
+// burbujea hacia arriba 
 static void pq_heapify_up(priorityQueue_t* pq,int index)
 {
     if (index <=0) return;
@@ -22,7 +23,7 @@ static void pq_heapify_up(priorityQueue_t* pq,int index)
         pq_heapify_up(pq,parent);
     }
 }
-
+// al hacer dequeue se hace burbujeo hacia abajo por la prioridad
 static void pq_heapify_down(priorityQueue_t* pq,int index)
 {
     int left = 2 * index + 1;
