@@ -17,7 +17,7 @@ add_library(UtilityDS STATIC
 add_library(UtilityDS::UtilityDS ALIAS UtilityDS)
 
 target_include_directories(UtilityDS PUBLIC 
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/>
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
 
 target_compile_options(UtilityDS PRIVATE

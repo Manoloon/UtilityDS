@@ -1,12 +1,8 @@
 #include "dynamicArray.h"
 #include <stdint.h>
-#include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
 #include <stdlib.h>
-#include "dynamicArray.h"
-#include "dynamicArray.h"
-#include "dynamicArray.h"
 
 typedef struct dynarray_s
 {

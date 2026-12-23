@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include "unity.h"
-#include "queue.h"
+#include "../include/queue.h"
 
 void setUp(void){}
 void tearDown(void){}

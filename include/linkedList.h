@@ -1,8 +1,6 @@
 #ifndef LINKEDLIST_H
 #define LINKEDLIST_H
-#include <stdio.h>
 #include <stdbool.h>
-#include <stdlib.h>
 /*
     Single Linked-list
 */
