@@ -4,15 +4,71 @@
 void setUp(void) {}
 void tearDown(void) {}
 
-void test_create_empty(void)
+void test_create_empty_and_destroy(void)
 {
-    struct linkedlist_t *root = singly_linked_list_create(NULL);
-    TEST_ASSERT_NOT_NULL(root);
+    struct linkedlist_t *linkList = singly_linked_list_create(NULL);
+    TEST_ASSERT_NULL(linkList);
+    TEST_ASSERT_TRUE(singly_linked_list_empty(linkList));
+    singly_linked_list_destroy(linkList);
 }
+void test_create_with_item_and_destroy(void)
+{
+    int item = 100;
+    struct linkedlist_t *linkList = singly_linked_list_create(&item);
+    TEST_ASSERT_FALSE(singly_linked_list_empty(linkList));
+    TEST_ASSERT_NOT_NULL(linkList);
+    singly_linked_list_destroy(linkList);
+    TEST_ASSERT_TRUE(singly_linked_list_empty(linkList));
+    TEST_ASSERT_NULL(linkList);
+}
+void test_singly_insert_at_head(void)
+{
+    int item = 100;
+    struct linkedlist_t *linkList = singly_linked_list_create(&item);
+    int item2 = 300;
+    singly_linked_list_insert_head(linkList,&item2);
+    TEST_ASSERT_EQUAL_INT(singly_linked_list_size(linkList),2);
+    TEST_ASSERT_FALSE(singly_linked_list_empty(linkList));
+    TEST_ASSERT_NOT_NULL(linkList);
+    singly_linked_list_destroy(linkList);
+    TEST_ASSERT_NULL(linkList);
+}
+void test_singly_insert_at_tail(void)
+{
+    int item = 100;
+    struct linkedlist_t *linkList = singly_linked_list_create(&item);
+    int item2 = 300;
 
+    TEST_ASSERT_FALSE(singly_linked_list_empty(linkList));
+    TEST_ASSERT_NOT_NULL(linkList);
+    singly_linked_list_destroy(linkList);
+    TEST_ASSERT_NULL(linkList);
+}
+void test_singly_remove(void)
+{
+
+}
 int main(void)
 {
     UNITY_BEGIN();
-    RUN_TEST(test_create_empty);
+    RUN_TEST(test_create_empty_and_destroy);
+    RUN_TEST(test_create_with_item_and_destroy);
+    //RUN_TEST(test_singly_insert_at_head);
     return UNITY_END();
 }
+
+
+/*
+Crear una lista vacía
+[ ] Destruir una lista vacía
+[ ] Insertar un elemento al principio
+[ ] Insertar un elemento al final
+[ ] Insertar múltiples elementos
+[ ] Eliminar el primer elemento
+[ ] Eliminar el último elemento
+[ ] Eliminar el único elemento
+[ ] Consultar el tamaño
+[ ] Consultar un índice válido
+[ ] Consultar un índice inválido
+[ ] Limpiar y reutilizar la lista
+*/

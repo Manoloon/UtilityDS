@@ -7,7 +7,7 @@ set(CMAKE_C_EXTENSIONS OFF)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
-add_library(UtilityDS STATIC 
+add_library(UtilityDS STATIC
         src/dynamicArray.c 
         src/queue.c
         src/stack.c
@@ -25,6 +25,8 @@ target_compile_options(UtilityDS PRIVATE
     -Wextra
     -Wpedantic
     -Wshadow
+    $<$<CONFIG:Debug>:-g3>
+    $<$<CONFIG:Debug>:-O0>
 )
 
 include(CTest)

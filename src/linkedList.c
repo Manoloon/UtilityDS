@@ -2,73 +2,138 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "linkedList.h"
+
+typedef struct list_node_t
+{
+    void* data;
+    struct list_node_t* next;
+}list_node_t;
 
 typedef struct linkedlist_t
 {
-    void *data;
-    struct linkedlist_t *next;
+    list_node_t *head;
+    list_node_t *tail;
+    size_t size;
 } linkedlist_t;
 
 linkedlist_t *singly_linked_list_create(void *root_data)
 {
+    if(root_data == NULL) return NULL;
     linkedlist_t *root = malloc(sizeof(linkedlist_t));
     if (root == NULL)
     {
         printf("linked list : failed to create\n");
         return NULL;
     }
-    root->data = (root_data == NULL) ? NULL : root_data;
-    root->next = NULL;
+    list_node_t* head = malloc(sizeof(list_node_t));
+    if(head == NULL)
+    {
+        free(root);
+        return NULL;
+    }
+    head->data = root_data;
+    head-> next = NULL;
+    root->head = head;
+    root->tail = head;
+    root->size++;
     return root;
 }
-void singly_linked_list_destroy(linkedlist_t *linkedlist)
+
+void singly_linked_list_destroy(linkedlist_t* linkedlist)
 {
     if (linkedlist == NULL)
     {
+        printf("linked List is NULL\n");
         return;
     }
-    // check if linkedlist->next is NULL
-    // have to iterate throught out all linked list node to free them.
+    list_node_t* current = linkedlist->head;
+    while (current != NULL)
+    {
+        list_node_t* temp = current;
+        current = current->next;
+        free(temp);
+    }
+    linkedlist->head = NULL;
+    linkedlist->tail = NULL;
+    linkedlist->size = 0;
 }
-void singly_linked_list_push_front(linkedlist_t *linkedlist, void *new_data)
-{
-}
-void singly_linked_list_push_back(linkedlist_t *linkedlist, void *new_data)
-{
-}
-void *singly_linked_list_pop_front(linkedlist_t *linkedlist)
-{
-    return NULL;
-}
-void *singly_linked_list_pop_back(linkedlist_t *linkedlist)
-{
-    return NULL;
-}
-void *singly_linked_list_front(linkedlist_t *linkedlist)
-{
-    return NULL;
-}
-void *singly_linked_list_back(linkedlist_t *linkedlist)
-{
-    return NULL;
-}
+
 void singly_linked_list_insert(linkedlist_t *linkedlist, void *new_data, int position)
 {
+    if(linkedlist == NULL || new_data == NULL) 
+    {
+        return;
+    }
+    
 }
+void singly_linked_list_insert_head(linkedlist_t *linkedlist, void *new_data)
+{
+    if(linkedlist == NULL || new_data == NULL) return;
+
+    list_node_t* new_head = malloc(sizeof(list_node_t));
+    if(new_head == NULL) return;
+    new_head->data = new_data;
+
+    // no head
+    if(linkedlist->head == NULL)
+    {
+        new_head->next = NULL;
+        linkedlist->head = new_head;
+        linkedlist->tail = new_head;
+        linkedlist->size++;
+    }
+    else // new head
+    {
+        list_node_t* temp = linkedlist->head;
+        new_head->next = temp;
+        linkedlist->head = new_head;
+        linkedlist->size++;
+    }
+}
+void singly_linked_list_insert_tail(linkedlist_t *linkedlist, void *new_data)
+{
+    if(linkedlist == NULL || new_data == NULL) return;
+    list_node_t* new_tail = malloc(sizeof(list_node_t));
+    if(new_tail == NULL) return;
+    new_tail->data = new_data;
+    new_tail->next = NULL;
+    if(linkedlist->head == NULL)
+    {
+        linkedlist->head = new_tail;
+    }
+    else
+    {
+        linkedlist->tail->next = new_tail;
+    }
+    linkedlist->tail = new_tail;
+    linkedlist->size++;
+}
+
 void singly_linked_list_remove(linkedlist_t *linkedlist, int position)
 {
+
 }
-int singly_linked_list_size(linkedlist_t *linkedlist)
+
+void singly_linked_list_remove_head(linkedlist_t *linkedlist)
 {
-    return 0;
 }
-bool singly_linked_list_empty(linkedlist_t *linkedlist)
+void singly_linked_list_remove_tail(linkedlist_t *linkedlist)
 {
-    return false;
+}
+bool singly_linked_list_empty(const linkedlist_t *linkedlist)
+{
+    if(linkedlist == NULL) return true;
+    return linkedlist->head == NULL;
 }
 bool singly_linked_list_clear(linkedlist_t *linkedlist)
 {
     return false;
+}
+size_t singly_linked_list_size(const linkedlist_t *linkedlist)
+{
+    if(linkedlist == NULL ) return 0;
+    return linkedlist->size;
 }
 void *singly_linked_list_find(linkedlist_t *linkedlist, int position)
 {
@@ -79,8 +144,5 @@ bool singly_linked_list_contains(linkedlist_t *linkedlist, void *data)
     return false;
 }
 void singly_linked_list_reverse(linkedlist_t *linkedlist)
-{
-}
-void singly_linked_list_sort(linkedlist_t *linkedlist)
 {
 }
