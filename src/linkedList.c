@@ -151,7 +151,21 @@ size_t singly_linked_list_size(const linkedlist_t *linkedlist)
 }
 void *singly_linked_list_find(linkedlist_t *linkedlist, int position)
 {
-    return NULL;
+    if (linkedlist == NULL || linkedlist->size == 0)
+    {
+        return NULL;
+    }
+    if (position > linkedlist->size) 
+    {
+        return NULL;
+    }
+
+    list_node_t *current = linkedlist->head;
+    for(int i = 0; i != position;i++)
+    {
+        current = current->next;
+    }
+    return current->data;
 }
 bool singly_linked_list_contains(linkedlist_t *linkedlist, void *data)
 {

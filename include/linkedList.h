@@ -20,7 +20,10 @@ void singly_linked_list_remove_head(linkedlist_t* linkedlist);
 void singly_linked_list_remove_tail(linkedlist_t* linkedlist);
 
 void singly_linked_list_reverse(linkedlist_t* linkedlist);
-
+/// @brief Find item by the position 
+/// @param linkedlist 
+/// @param position : root is 0
+/// @return 
 void* singly_linked_list_find(linkedlist_t* linkedlist,int position);
 bool singly_linked_list_contains(linkedlist_t* linkedlist,void* node);
 

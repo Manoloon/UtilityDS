@@ -34,6 +34,9 @@ void test_singly_insert_at_head(void)
     TEST_ASSERT_FALSE(singly_linked_list_empty(linkList));
     bool result2 = singly_linked_list_contains(linkList,&item);
     TEST_ASSERT_TRUE(result2);
+    float* result = singly_linked_list_find(linkList,0);
+    TEST_ASSERT_EQUAL_INT(*result,item2);
+
     singly_linked_list_destroy(&linkList);
     TEST_ASSERT_NULL(linkList);
 }
@@ -47,6 +50,8 @@ void test_singly_insert_at_tail(void)
     TEST_ASSERT_FALSE(singly_linked_list_empty(linkList));
     TEST_ASSERT_EQUAL_INT(singly_linked_list_size(linkList),2);
     TEST_ASSERT_TRUE(singly_linked_list_contains(linkList,&item2));
+    int* result = singly_linked_list_find(linkList,0);
+    TEST_ASSERT_EQUAL_INT(*result,item);
     singly_linked_list_destroy(&linkList);
     TEST_ASSERT_NULL(linkList);
 }
