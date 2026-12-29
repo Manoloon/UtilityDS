@@ -7,8 +7,9 @@ void tearDown(void) {}
 void test_create_empty_and_destroy(void)
 {
     struct linkedlist_t *linkList = singly_linked_list_create(NULL);
-    TEST_ASSERT_NULL(linkList);
     TEST_ASSERT_TRUE(singly_linked_list_empty(linkList));
+    bool result = singly_linked_list_contains(linkList,NULL);
+    TEST_ASSERT_FALSE(result);
     singly_linked_list_destroy(&linkList);
     TEST_ASSERT_NULL(linkList);
 }
@@ -24,13 +25,15 @@ void test_create_with_item_and_destroy(void)
 }
 void test_singly_insert_at_head(void)
 {
-    int item = 100;
+    float item = 1.5;
     struct linkedlist_t *linkList = singly_linked_list_create(&item);
-    int item2 = 300;
+    TEST_ASSERT_NOT_NULL(linkList);
+    float item2 = 3.3;
     singly_linked_list_insert_head(linkList,&item2);
     TEST_ASSERT_EQUAL_INT(singly_linked_list_size(linkList),2);
     TEST_ASSERT_FALSE(singly_linked_list_empty(linkList));
-    TEST_ASSERT_NOT_NULL(linkList);
+    bool result2 = singly_linked_list_contains(linkList,&item);
+    TEST_ASSERT_TRUE(result2);
     singly_linked_list_destroy(&linkList);
     TEST_ASSERT_NULL(linkList);
 }
@@ -38,12 +41,25 @@ void test_singly_insert_at_tail(void)
 {
     int item = 100;
     struct linkedlist_t *linkList = singly_linked_list_create(&item);
-    int item2 = 300;
-
-    TEST_ASSERT_FALSE(singly_linked_list_empty(linkList));
     TEST_ASSERT_NOT_NULL(linkList);
+    int item2 = 300;
+    singly_linked_list_insert_tail(linkList,&item2);
+    TEST_ASSERT_FALSE(singly_linked_list_empty(linkList));
+    TEST_ASSERT_EQUAL_INT(singly_linked_list_size(linkList),2);
+    TEST_ASSERT_TRUE(singly_linked_list_contains(linkList,&item2));
     singly_linked_list_destroy(&linkList);
     TEST_ASSERT_NULL(linkList);
+}
+void test_singly_insert_at_position(void)
+{
+    // int item = 100;
+    // struct linkedlist_t *linkList = singly_linked_list_create(&item);
+    // int item2 = 300;
+
+    // TEST_ASSERT_FALSE(singly_linked_list_empty(linkList));
+    // TEST_ASSERT_NOT_NULL(linkList);
+    // singly_linked_list_destroy(&linkList);
+    // TEST_ASSERT_NULL(linkList);
 }
 
 int main(void)
@@ -52,7 +68,9 @@ int main(void)
     RUN_TEST(test_create_empty_and_destroy);
     RUN_TEST(test_create_with_item_and_destroy);
     RUN_TEST(test_singly_insert_at_head);
+    RUN_TEST(test_singly_insert_at_tail);
     return UNITY_END();
+    return 0;
 }
 
 
