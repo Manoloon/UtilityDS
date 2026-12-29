@@ -40,23 +40,25 @@ linkedlist_t *singly_linked_list_create(void *root_data)
     return root;
 }
 
-void singly_linked_list_destroy(linkedlist_t* linkedlist)
+void singly_linked_list_destroy(linkedlist_t** linkedlist)
 {
-    if (linkedlist == NULL)
+    if (*linkedlist == NULL || linkedlist == NULL )
     {
         printf("linked List is NULL\n");
         return;
     }
-    list_node_t* current = linkedlist->head;
+    list_node_t* current = (*linkedlist)->head;
     while (current != NULL)
     {
         list_node_t* temp = current;
         current = current->next;
         free(temp);
     }
-    linkedlist->head = NULL;
-    linkedlist->tail = NULL;
-    linkedlist->size = 0;
+    (*linkedlist)->head = NULL;
+    (*linkedlist)->tail = NULL;
+    (*linkedlist)->size = 0;
+    free(*linkedlist);
+    (*linkedlist) = NULL;
 }
 
 void singly_linked_list_insert(linkedlist_t *linkedlist, void *new_data, int position)
